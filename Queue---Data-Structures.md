@@ -10,7 +10,10 @@ This queue sends the measured data to the REST-API to be used for real-time data
 
 Right now this specification categorizes every data gathered by the backend as measurement. So even CPU-Names or the number of cores are contained in this category.
 
-The structure is `{"hardware": STRING, "measureType": STRING, value: STRING/FLOAT}`
+The structure is:
+
+    {"hardware": STRING, "measureType": STRING, value: STRING/FLOAT}
+
 * hardware: This specifies the hardware from where the measurement was taken (e.g. cpu, gpu, ram)
 * measureType: This specifies the kind of measurement (temperature, usage, name)
 * value: The value can be either a float containing somekind of number for usage for example or could be a string for other kind of measurements
@@ -18,10 +21,10 @@ The structure is `{"hardware": STRING, "measureType": STRING, value: STRING/FLOA
 
 This queue is used to request immediate new data from the backend. Think of it like a refresh button the user clicked.
 
-`queueManager.requestDataQueue`
+    queueManager.requestDataQueue
 
 ### Set Data Gathering Rate
 
 The data in this queue specifies the rate at which measurements for specific hardware are taken.
 
-`queuemanager.setGatheringRateQueue`
+    queuemanager.setGatheringRateQueue
