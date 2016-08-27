@@ -16,8 +16,12 @@ The structure is `{"hardware": STRING, "measureType": STRING, value: STRING/FLOA
 * value: The value can be either a float containing somekind of number for usage for example or could be a string for other kind of measurements
 ### Request Immediate Data Queue
 
-    queueManager.requestDataQueue
+This queue is used to request immediate new data from the backend. Think of it like a refresh button the user clicked.
+
+`queueManager.requestDataQueue`
 
 ### Set Data Gathering Rate
 
-    queuemanager.setGatheringRateQueue
+The data in this queue specifies the rate at which measurements for specific hardware are taken.
+
+`queuemanager.setGatheringRateQueue`
