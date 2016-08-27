@@ -10,7 +10,7 @@ This queue sends the measured data to the REST-API to be used for real-time data
 
 Right now this specification categorizes every data gathered by the backend as measurement. So even CPU-Names or the number of cores are contained in this category.
 
-The structure is:
+The structure is (dictionary):
 
     {"hardware": STRING, "measureType": STRING, value: STRING/FLOAT}
 
@@ -23,8 +23,23 @@ This queue is used to request immediate new data from the backend. Think of it l
 
     queueManager.requestDataQueue
 
+The structure is (dictionary):
+
+    {"hardware": STRING, "measureType": STRING}
+
+* hardware: See above for definition
+* measureType: See above for definition
+
 ### Set Data Gathering Rate
 
 The data in this queue specifies the rate at which measurements for specific hardware are taken.
 
     queuemanager.setGatheringRateQueue
+
+The structure is (dictionary):
+
+    {"hardware": STRING, "measureType": STRING, delayms: INTEGER}
+
+* hardware: See above for definition
+* measureType: See above for definition
+* delayms: This specifies the time in milliseconds between measurements. E.g. a value of 1000 will take a measurement every second
