@@ -1,0 +1,23 @@
+To communicate between the gathering- and main-thread Python Queues are used.
+See: https://docs.python.org/3/library/asyncio-queue.html
+
+In this document the data structures sent in each queue are described.
+
+### Real-Time Data Queue
+
+    queueManager.realTimeDataQueue
+This queue sends the measured data to the REST-API to be used for real-time data sending. The main reason for this is to avoid unneccesary frequent database access.
+
+Right now this specification categorizes every data gathered by the backend as measurement. So even CPU-Names or the number of cores are contained in this category.
+
+The structure is `{"hardware": STRING, "measureType": STRING, value: STRING/FLOAT}`
+* hardware: This specifies the hardware from where the measurement was taken (e.g. cpu, gpu, ram)
+* measureType: This specifies the kind of measurement (temperature, usage, name)
+* value: The value can be either a float containing somekind of number for usage for example or could be a string for other kind of measurements
+### Request Immediate Data Queue
+
+    queueManager.requestDataQueue
+
+### Set Data Gathering Rate
+
+    queuemanager.setGatheringRateQueue
