@@ -42,4 +42,4 @@ The structure is (dictionary):
 
 * hardware: See above for definition
 * measureType: See above for definition
-* delayms: This specifies the time in milliseconds between measurements. E.g. a value of 1000 will take a measurement every second
+* delayms: This specifies the time in milliseconds between measurements. E.g. a value of 1000 will take a measurement every second. Also note that a zero will disable the rate gathering.
