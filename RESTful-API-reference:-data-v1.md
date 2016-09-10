@@ -11,19 +11,12 @@
 
 [/](#)  
 [/components](#components)  
-[/components/cpus](#)  
-[/components/cpus/{ID}](#)  
-[/components/cpus/{ID}/usage](#)  
-[/components/cpus/{ID}/temperature](#)  
-[/components/cpus/{ID}/info](#)  
-[/components/cpus/{ID}/frequency](#)  
-[/](#)  
-[/](#)  
-[/](#)  
-[/](#)  
-
-
-
+[/components/cpus](#componentscpus)  
+[/components/cpus/{ID}](#componentscpusid)  
+[/components/cpus/{ID}/usage](#componentscpusidusage)  
+[/components/cpus/{ID}/temperature](#componentscpusidtemperature)  
+[/components/cpus/{ID}/info](#componentscpusidinfo)  
+[/components/cpus/{ID}/frequency](#componentscpusidfrequency)  
 
 
 ### /
