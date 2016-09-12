@@ -76,7 +76,7 @@ The dataset can either depending on the submitted request headers include the ne
     GET http://example.com/components/cpus/0/temperature?
             realtime=0&start=1472680800000&end=1475186400000&limit=35&unit=fahrenheit
 
-This returns **non-realtime**, historical data, split up to **35 data points** between the **1st and 30th of September 2016** including the min, max and average temperature in degree **fahrenheit**.
+This returns **non-realtime**, historical data, split up to **35 data points** between the **1st and 30th of September 2016** including the min, max and average temperature in degree **fahrenheit** for the cpu with the **id 0**.
 
 #### Response
 
