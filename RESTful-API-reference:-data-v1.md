@@ -5,6 +5,10 @@
 
 ## General response structure
 
+data, links, refs etc.
+
+json only
+
 ## General API structure
 
 # API reference
@@ -19,45 +23,71 @@
 [/components/cpus/{ID}/frequency](#componentscpusidfrequency)  
 
 
+___
 ### /
 
+___
 ### /components
 
+___
 ### /components/cpus
 Represents a collection of all cpus connected to the system at the moment.
 
+___
 ### /components/cpus/{ID}
 Represents a cpu having the specified ID.
 
+___
 ### /components/cpus/{ID}/usage
 Represents the usage in percent of a cpu having the specified ID.
 
-The dataset can either depending on the submitted request headers include the newest data or a number of datapoints in a given timespan.
+The dataset can either include the newest data or a number of datapoints in a given timespan depending on the submitted request headers.  
 
+___
 ### /components/cpus/{ID}/temperature
 Represents the temperature of a cpu having the specified ID.
 
 The dataset can either depending on the submitted request headers include the newest data or a number of datapoints in a given timespan. 
 
-Request-Headers:
-realtime: false/0 OR true/1, default 0, if set true start and end are ignored
+#### Request
 
-start: millis, default 0
-end: millis, default current millis
-limit: int, default 20
-unit: c(elsius) OR f(ahrenheit), default celsius
+##### Parameter
+
+|key|description|possible values|mandatory|
+|:---:|:-----:|---|---|
+|id|The ID assigned to the cpu by the OpServ system. A list of all ids present at the moment can be retrieved with [this request](#componentscpus)|dynamic|yes|
+
+##### Header
 
 |key|description|possible values|mandatory|default value|
 |:---:|:-----:|---|---|---|
-|realtime|boolean indicating realtime or not|false, 0  true, 1|no|0 [false]|
+|realtime|A boolean indicating whether realtime data is wanted or not|"false" or 0 to retrieve historical data; "true" or 1 to retrieve realtime data|no|0|
 |start|millis epoch time...|any positive integer|no|0|
 |end|millis epoch time...|any positive integer|no|0|
 |limit|millis epoch time...|any positive integer greater 0, max out at?|no|50|
 |unit|string indicating c or f|one of the strings c, celsius, f, fahrenheit|no|c|
 
+##### Body
 
-example: GET /components/cpus/{ID}/temperature?realtime=0&start=
+\- none -
 
+##### Example
+
+    GET http://example.com/components/cpus/0/temperature?
+            realtime=0&start=1472680800000&end=1475186400000&limit=35&unit=fahrenheit
+
+This returns **non-realtime**, historical data, split up to **35 data points** between the **1st and 30th of September 2016** including the min, max and average temperature in degree **fahrenheit**.
+
+#### Response
+
+All response follow the ::standard-scheme:: defined for this version.
+
+Thus, the actual response data is included in the data...
+
+
+
+___
 ### /components/cpus/{ID}/info
 
+___
 ### /components/cpus/{ID}/frequency
