@@ -81,10 +81,37 @@ This returns **non-realtime**, historical data, split up to **35 data points** b
 #### Response
 
 All response follow the ::standard-scheme:: defined for this version.
+Thus, the actual response data is included in the data section of the response.
 
-Thus, the actual response data is included in the data...
+There are two response structures depending on the requested data, one for realtime data:
 
+    {  
+        'data': {
+            'value': 15.3,
+            'unit': 'c'
+        }
+        'links': {
+            ...
+        }
+    }
 
+Aswell as one for historical data:
+
+    {  
+        'data': {
+            'values': [
+            { 'timestamp': 1472680800000, 'min': 13.4, 'max': 32.6, 'avg': 17.3},
+            ...
+            { 'timestamp': 1475186400000, 'min': 7.9, 'max': 22.7, 'avg': 15.5}
+            ],
+            'unit': 'f'
+        }
+        'links': {
+            ...
+        }
+    }
+
+#### error codes
 
 ___
 ### /components/cpus/{ID}/info
