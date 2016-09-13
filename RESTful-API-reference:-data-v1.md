@@ -119,6 +119,9 @@ Aswell as one for historical data:
 
 #### error codes
 
+- TODO Invalid cpu id
+- TODO unsupported method
+
 ___
 ### /components/cpus/{ID}/info
 
