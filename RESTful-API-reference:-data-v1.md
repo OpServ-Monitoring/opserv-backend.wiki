@@ -82,8 +82,7 @@ Only GET requests are supported by this endpoint.
 
 This returns **non-realtime**, historical data, split up to **35 data points** between the **1st and 30th of September 2016** including the min, max and average temperature in degree **fahrenheit** for the cpu with the **id 0**.
 
-Passing no additional headers results in the usage of all default values.
-Thus historical data, over all vorhandene data compressed into 50 datapoint in celsius
+Passing no additional headers results in the usage of all default values. Thus 50 historical datapoints over all gathered data in degree celsius will be returned.
 
 #### Response
 
