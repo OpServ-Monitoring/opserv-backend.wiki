@@ -51,6 +51,10 @@ The dataset can either depending on the submitted request headers include the ne
 
 #### Request
 
+##### Methods
+
+Only GET requests are supported by this endpoint.
+
 ##### Parameter
 
 |key|description|possible values|mandatory|
