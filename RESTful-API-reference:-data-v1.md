@@ -47,7 +47,7 @@ ___
 ### /components/cpus/{ID}/temperature
 Represents the temperature of a cpu having the specified ID.
 
-The dataset can either depending on the submitted request headers include the newest data or a number of datapoints in a given timespan. 
+The dataset can either depending on the submitted request headers include the newest data or a number of datapoints in a given timespan. Historical data is limited 
 
 #### Request
 
@@ -62,10 +62,10 @@ The dataset can either depending on the submitted request headers include the ne
 |key|description|possible values|mandatory|default value|
 |:---:|:-----:|---|---|---|
 |realtime|A boolean indicating whether realtime data is wanted or not|"false" or 0 to retrieve historical data; "true" or 1 to retrieve realtime data|no|0|
-|start|millis epoch time...|any positive integer|no|0|
-|end|millis epoch time...|any positive integer|no|0|
-|limit|millis epoch time...|any positive integer greater 0, max out at?|no|50|
-|unit|string indicating c or f|one of the strings c, celsius, f, fahrenheit|no|c|
+|start|The start time expressed as millis since unix epoch|any positive integer|no|0|
+|end|The end time expressed as millis since unix epoch|any positive integer, greater than start|no|[current time](https://currentmillis.com/)|
+|limit|The maximum number of datapoints to return|any positive integer greater 0, passing anything greater than 5000 will result in a limit of 5000|no|50|
+|unit|A string indicating whether the temperature should be expressed as celsius or fahrenheit|"c" or "celsius"; "f" or "fahrenheit"|no|"c"|
 
 ##### Body
 
@@ -77,6 +77,9 @@ The dataset can either depending on the submitted request headers include the ne
             realtime=0&start=1472680800000&end=1475186400000&limit=35&unit=fahrenheit
 
 This returns **non-realtime**, historical data, split up to **35 data points** between the **1st and 30th of September 2016** including the min, max and average temperature in degree **fahrenheit** for the cpu with the **id 0**.
+
+Passing no additional headers results in the usage of all default values.
+Thus historical data, over all vorhandene data compressed into 50 datapoint in celsius
 
 #### Response
 
