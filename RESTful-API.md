@@ -8,6 +8,8 @@ To separate user data from the gathered data there are distinct endpoints for bo
 
 In general each response from the RESTful api consists of a data and a links section. The data section varies depending on the requested resource. To get more details about the data section read the documentation of the specific endpoint. The links section includes different references based on the requested endpoint, namely a self-reference and if possible a reference to the direct parent and references to any child resources. 
 
+Each reference consists of a hyperlink and a name identifying the resource type. Please note that the name does not represent the resource itself but the type of the resource, thus there can be mutiple references with the same name but different hyperlinks.
+
 ### reference example
 
     {
