@@ -14,13 +14,12 @@ json only
 # API reference
 
 [/](#)  
-[](#components)  
-[/cpus](#componentscpus)  
-[/cpus/{ID}](#componentscpusid)  
-[/cpus/{ID}/usage](#componentscpusidusage)  
-[/cpus/{ID}/temperature](#componentscpusidtemperature)  
-[/cpus/{ID}/info](#componentscpusidinfo)  
-[/cpus/{ID}/frequency](#componentscpusidfrequency)  
+[/cpus](#cpus)  
+[/cpus/{ID}](#cpusid)  
+[/cpus/{ID}/usage](#cpusidusage)  
+[/cpus/{ID}/temperature](#cpusidtemperature)  
+[/cpus/{ID}/info](#cpusidinfo)  
+[/cpus/{ID}/frequency](#cpusidfrequency)  
 
 
 ___
@@ -59,7 +58,7 @@ Only GET requests are supported by this endpoint.
 
 |key|description|possible values|mandatory|
 |:---:|:-----:|---|---|
-|id|The ID assigned to the cpu by the OpServ system. A list of all ids present at the moment can be retrieved with [this request](#componentscpus)|dynamic|yes|
+|id|The ID assigned to the cpu by the OpServ system. A list of all ids present at the moment can be retrieved with [this request](#cpus)|dynamic|yes|
 
 ##### Header
 
