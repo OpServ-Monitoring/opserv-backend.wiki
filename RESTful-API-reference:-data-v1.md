@@ -19,14 +19,17 @@ json only
 [/cpus/{ID}/usage](#cpusidusage)  
 [/cpus/{ID}/temperature](#cpusidtemperature)  
 [/cpus/{ID}/info](#cpusidinfo)  
-[/cpus/{ID}/frequency](#cpusidfrequency)  
+[/cpus/{ID}/frequency](#cpusidfrequency)
+[/gpus](#gpus)  
+[/gpus/{ID}](#gpusid)  
+[/gpus/{ID}/usage](#gpusidusage)  
+[/gpus/{ID}/temperature](#gpusidtemperature)  
+[/gpus/{ID}/info](#gpusidinfo)  
+[/gpus/{ID}/frequency](#gpusidfrequency) 
 
 
 ___
 ### /
-
-___
-### 
 
 ___
 ### /cpus
