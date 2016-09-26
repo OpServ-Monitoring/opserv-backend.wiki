@@ -14,37 +14,37 @@ json only
 # API reference
 
 [/](#)  
-[/components](#components)  
-[/components/cpus](#componentscpus)  
-[/components/cpus/{ID}](#componentscpusid)  
-[/components/cpus/{ID}/usage](#componentscpusidusage)  
-[/components/cpus/{ID}/temperature](#componentscpusidtemperature)  
-[/components/cpus/{ID}/info](#componentscpusidinfo)  
-[/components/cpus/{ID}/frequency](#componentscpusidfrequency)  
+[](#components)  
+[/cpus](#componentscpus)  
+[/cpus/{ID}](#componentscpusid)  
+[/cpus/{ID}/usage](#componentscpusidusage)  
+[/cpus/{ID}/temperature](#componentscpusidtemperature)  
+[/cpus/{ID}/info](#componentscpusidinfo)  
+[/cpus/{ID}/frequency](#componentscpusidfrequency)  
 
 
 ___
 ### /
 
 ___
-### /components
+### 
 
 ___
-### /components/cpus
+### /cpus
 Represents a collection of all cpus connected to the system at the moment.
 
 ___
-### /components/cpus/{ID}
+### /cpus/{ID}
 Represents a cpu having the specified ID.
 
 ___
-### /components/cpus/{ID}/usage
+### /cpus/{ID}/usage
 Represents the usage in percent of a cpu having the specified ID.
 
 The dataset can either include the newest data or a number of datapoints in a given timespan depending on the submitted request headers.  
 
 ___
-### /components/cpus/{ID}/temperature
+### /cpus/{ID}/temperature
 Represents the temperature of a cpu having the specified ID.
 
 The dataset can either depending on the submitted request headers include the newest data or a number of datapoints in a given timespan. Historical data is limited 
@@ -77,7 +77,7 @@ Only GET requests are supported by this endpoint.
 
 ##### Example
 
-    GET http://example.com/components/cpus/0/temperature?
+    GET http://example.com/cpus/0/temperature?
             realtime=0&start=1472680800000&end=1475186400000&limit=35&unit=fahrenheit
 
 This returns **non-realtime**, historical data, split up to **35 data points** between the **1st and 30th of September 2016** including the min, max and average temperature in degree **fahrenheit** for the cpu with the **id 0**.
@@ -123,7 +123,7 @@ Aswell as one for historical data:
 - TODO unsupported method
 
 ___
-### /components/cpus/{ID}/info
+### /cpus/{ID}/info
 
 ___
-### /components/cpus/{ID}/frequency
+### /cpus/{ID}/frequency
