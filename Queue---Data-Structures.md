@@ -17,6 +17,7 @@ The structure is (dictionary):
 * hardware: This specifies the hardware from where the measurement was taken (e.g. cpu, gpu, ram)
 * measureType: This specifies the kind of measurement (temperature, usage, name)
 * value: The value can be either a float containing somekind of number for usage for example or could be a string for other kind of measurements
+
 ### Request Immediate Data Queue
 
 This queue is used to request immediate new data from the backend. Think of it like a refresh button the user clicked.
