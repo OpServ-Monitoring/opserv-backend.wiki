@@ -3,7 +3,7 @@ See: https://docs.python.org/3/library/asyncio-queue.html
 
 In this document the data structures sent in each queue are described.
 
-### Real-Time Data Queue
+### Real-Time Data Queue DEPRECATED
 
     queueManager.realTimeDataQueue
 This queue sends the measured data to the REST-API to be used for real-time data sending. The main reason for this is to avoid unneccesary frequent database access.
