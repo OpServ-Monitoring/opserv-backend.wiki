@@ -12,6 +12,7 @@ Each measurement taken contains the following information
 | Component_Args | A specification to the source, for CPU-Core the number of the core for example, the processid of procsses, the name of the network interface  |
 | Metric | What kind of measurement on the component was taken. Usage or temperature are typical examples, however Info and Name are also metrics that can be "measured". |
 
+# Components & Metrics List
 
  - CPU
   - Component_Args: Specifies the ID or socket of the CPU in case multiple CPUs are installed on the system
