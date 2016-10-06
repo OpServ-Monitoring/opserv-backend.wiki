@@ -1,5 +1,5 @@
 In order to exchange data between the twe seperate threads, the system uses the data_manager and queue_manager interfaces.
-These are described in more detail here
+These are described in more detail here.
 
 # Data Manager
 The data manager provides the last recorded values from the gathering backend.
