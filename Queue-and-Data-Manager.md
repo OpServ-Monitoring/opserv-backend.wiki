@@ -23,7 +23,12 @@ print(lastData) # Will print the latest CPU Usage if it was already recorded
 Example:
 ```
 import data_manager
-data_manager.setMeasurement("cpu","usage",10)
+import time
+newMeasurement = {
+    "timestamp" : time.time() / 1000 # Divide by 1000 to get millisecond timestamp
+    "value" : 50
+    }
+data_manager.setMeasurement("cpu", "usage", newMeasurement)
 ```
 
 # Queue Manager
@@ -33,29 +38,30 @@ See: https://docs.python.org/3/library/asyncio-queue.html
 The system relies on Python's queue module which is quite useful if real-time data is being sent to the client via Websockets or something similar.
 It is not advised to directly access the queues. Rather the following methods should be used.
 
-
 ### Read a measurement from the queue
 
-    def readMeasurementFromQueue(component, metric, args):
+    def readMeasurementFromQueue(component, metric, args=None):
 
 Arguments:
 - See Components & Metrics page
 
 ### Put a measurement into the queue
 
-    def putMeasurementIntoQueue(component, metric, args, measurement):
+    def putMeasurementIntoQueue(component, metric, measurement, args=None):
 
 Arguments:
 - See Components & Metrics page
 - measurement: A dictionary containing "timestamp" (milliseconds since Unix Epoch) and "value" (varies across metric)
 
-### Set the gathering rate of the specified component/metric
-
-    def setGatheringRate(component, metric, delayms, args=None):
-
-Arguments:
-- See Components & Metrics page
-- delayms: This specifies the time in milliseconds between measurements. E.g. a value of 1000 will take a measurement every second. Also note that a zero will disable the rate gathering.
+```
+import queue_manager
+import time
+newMeasurement = {
+    "timestamp" : time.time() / 1000 # Divide by 1000 to get millisecond timestamp
+    "value" : 50
+    }
+queue_manager.putMeasurementIntoQueue("cpu", "usage", newMeasurement) # Puts a cpu usage into the queue with the value 50
+```
 
 ### Send a single new data request
 
@@ -68,3 +74,22 @@ This queue is used to request immediate new data from the backend. Think of it l
 Please remember, that this function only requests new data. It returns nothing.
 After using this function the program has to wait for the new data to be updated within the data_manager or in the queue_manager.
 Also if you want to get repeatedly new data, use the setGateringRate function.
+
+```
+import queue_manager
+queue_manager.requestData("cpu","usage") # Requests an updated measurement to be put into data_manager, queue_manager and the database
+```
+
+### Set the gathering rate of the specified component/metric
+
+    def setGatheringRate(component, metric, delayms, args=None):
+
+Arguments:
+- See Components & Metrics page
+- delayms: This specifies the time in milliseconds between measurements. E.g. a value of 1000 will take a measurement every second. Also note that a zero will disable the rate gathering.
+
+Example:
+```
+import queue_manager
+queue_manager.setGatheringRate("cpu", "usage", 1000) # Creates a gatherer in the backend, that records the cpu usage every second
+```
