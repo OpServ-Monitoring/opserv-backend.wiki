@@ -2,11 +2,12 @@ In order to exchange data between the twe seperate threads, the system uses the 
 These are described in more detail here.
 
 
-# Table-Of-Contents
-[Data Manager](#Data Manager)
-[Queue Manager](#Queue Manager)
+# Table of Contents
+[Data Manager](#data-manager)
 
+[Queue Manager](#queue-manager)
 
+______________
 # Data Manager
 The data manager provides the last recorded values from the gathering backend.
 If in the current runtime no gathering of the requested resource has been done, the data_manager will return None.
@@ -37,6 +38,7 @@ newMeasurement = {
 data_manager.setMeasurement("cpu", "usage", newMeasurement)
 ```
 
+_______________
 # Queue Manager
 The Queue Manager is also a way to get measurement values however it also provides methods to send data requests to the gathering side and the implementation is quite different.
 See: https://docs.python.org/3/library/asyncio-queue.html
