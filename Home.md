@@ -1,5 +1,3 @@
-# Documentation and API reference
-
 Welcome to the OpServ monitoring wiki!
 
 ### Get started
