@@ -1,4 +1,10 @@
+# Documentation and API reference
+
 Welcome to the OpServ monitoring wiki!
+
+### Get started
+
+Do you want to know how to use the OpServ monitoring software on your server or computer? Read how to [get started](https://opserv-monitoring.github.io/opserv-backend/get-started).
 
 ### Documentation
 
