@@ -2,11 +2,11 @@ Welcome to the OpServ monitoring wiki!
 
 ### Get started
 
-Do you want to know how to use the OpServ monitoring software on your server or computer? Read how to [get started](https://opserv-monitoring.github.io/opserv-backend/get-started).
+Do you want to know how to use the OpServ monitoring software on your server or computer? Read how to [get started](http://opserv.org/get-started).
 
 ### Documentation
 
-The documentation is no longer hosted in this wiki but can be found [on the official website](https://opserv-monitoring.github.io/opserv-backend/docs).
+The documentation is no longer hosted in this wiki but can be found [on the official website](http://opserv.org/docs).
 
 ### Feature requests & bugs
 
